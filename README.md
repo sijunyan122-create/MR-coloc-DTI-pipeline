@@ -97,16 +97,13 @@ Sys.setenv("OPENGWAS_JWT" = "your_token_here")
 
 ## Data Requirements
 
-- **Bryois et al. 2022 sc-eQTL**: 8种脑细胞类型的单细胞eQTL数据，用于细胞类型特异性MR分析
-- **AD GWAS (3 cohorts)**: 三个阿尔茨海默病GWAS队列（IEU、GWAS Catalog），作为MR分析的结局变量
-- **GSE243292 snRNA-seq**: 单核RNA测序数据，用于单细胞多组学验证
-- **33 Endophenotype GWAS**: 内表型GWAS数据（CSF Aβ42、pTau等），用于中介MR分析
-- **DrugBank XML**: 药物-靶点相互作用数据，用于深度学习模型训练
-- **KiBA / Davis**: 药物-靶点结合亲和力基准数据集，用于模型训练和评估
-- **ZINC Compound Library**: 化合物库，用于虚拟筛选
-- **PLINK 1.9 + EUR reference panel**: LD clumping工具和参考面板，用于MR分析中的SNP去冗余
-- **hg38ToHg19 liftover chain**: 基因组坐标转换文件，用于统一不同数据源的基因组版本
-- **refTSS v4.1**: 转录起始位点参考注释，用于eQTL功能注释
+- **Bryois et al. 2022 sc-eQTL**: Single-cell eQTL data for 8 brain cell types, used for cell-type-specific MR analysis
+- **AD GWAS (3 cohorts)**: Three Alzheimer's disease GWAS cohorts (IEU OpenGWAS, GWAS Catalog), used as outcomes for MR analysis
+- **GSE243292 snRNA-seq**: Single-nucleus RNA-seq dataset, used for single-cell multi-omics validation
+- **33 Endophenotype GWAS**: Endophenotype GWAS data (CSF Aβ42, pTau, etc.), used for mediation MR analysis
+- **DrugBank XML**: Drug-target interaction data, used for deep learning model training
+- **KiBA / Davis**: Drug-target binding affinity benchmark datasets, used for model training and evaluation
+- **ZINC Compound Library**: Compound library, used for virtual screening
 
 ## Usage
 
