@@ -97,21 +97,16 @@ Sys.setenv("OPENGWAS_JWT" = "your_token_here")
 
 ## Data Requirements
 
-The following datasets must be downloaded separately:
-
-| Dataset | Source | Used By |
-|---------|--------|---------|
-| Bryois et al. 2022 sc-eQTL | https://github.com/nunobartos/bryois_2022 | `R/01_data_processing/process_sceQTL.R` |
-| AD GWAS (3 cohorts) | IEU OpenGWAS / GWAS Catalog | `R/03_MR_colocalization/celltype_MR_analysis.R` |
-| GSE243292 snRNA-seq | GEO | `R/02_single_cell/seurat_pipeline.R` |
-| 33 Endophenotype GWAS | Various sources | `R/04_mediation/process_endophenotypes_step1.R` |
-| DrugBank XML | https://go.drugbank.com/ | `notebooks/01_preprocessing/` |
-| KiBA / Davis | Existing benchmarks | `notebooks/01_preprocessing/` |
-| ZINC Compound Library | https://zinc20.docking.org/ | `notebooks/03_zinc_screening/` |
-| PLINK 1.9 | https://www.cog-genomics.org/plink/ | LD clumping |
-| EUR reference panel | 1000 Genomes | LD clumping |
-| hg38ToHg19 liftover chain | UCSC Genome Browser | Genome build conversion |
-| refTSS v4.1 | https://reftss.org/ | TSS reference |
+- **Bryois et al. 2022 sc-eQTL**: 8种脑细胞类型的单细胞eQTL数据，用于细胞类型特异性MR分析
+- **AD GWAS (3 cohorts)**: 三个阿尔茨海默病GWAS队列（IEU、GWAS Catalog），作为MR分析的结局变量
+- **GSE243292 snRNA-seq**: 单核RNA测序数据，用于单细胞多组学验证
+- **33 Endophenotype GWAS**: 内表型GWAS数据（CSF Aβ42、pTau等），用于中介MR分析
+- **DrugBank XML**: 药物-靶点相互作用数据，用于深度学习模型训练
+- **KiBA / Davis**: 药物-靶点结合亲和力基准数据集，用于模型训练和评估
+- **ZINC Compound Library**: 化合物库，用于虚拟筛选
+- **PLINK 1.9 + EUR reference panel**: LD clumping工具和参考面板，用于MR分析中的SNP去冗余
+- **hg38ToHg19 liftover chain**: 基因组坐标转换文件，用于统一不同数据源的基因组版本
+- **refTSS v4.1**: 转录起始位点参考注释，用于eQTL功能注释
 
 ## Usage
 
